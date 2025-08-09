@@ -14,14 +14,15 @@ import org.apache.commons.io.IOUtils;
 import java.io.File;
 import java.io.InputStream;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
 public class App {
     public static void main(String[] args) throws Exception {
         File sample = new File("sample.json");
         if (!sample.exists()) {
-            Files.write("{\"message\":\"hello\",\"n\":123}".getBytes(Charsets.UTF_8), sample);
+            Files.write("{\"message\":\"hello\",\"n\":123}".getBytes(StandardCharsets.UTF_8), sample);
         }
-        String jsonText = Files.toString(sample, Charsets.UTF_8); 
+        String jsonText = Files.asCharSource(sample, StandardCharsets.UTF_8).read(); 
 
         JsonParser parser = new JsonParser();
         JsonElement root = parser.parse(jsonText);
@@ -39,7 +40,7 @@ public class App {
             }
         }
 
-        Charset utf8 = Charsets.UTF_8;
+        Charset utf8 = StandardCharsets.UTF_8;
         System.out.println("Using charset: " + utf8);
     }
 }
