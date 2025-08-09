@@ -24,7 +24,7 @@ public class App {
         String jsonText = Files.toString(sample, Charsets.UTF_8); 
 
         JsonParser parser = new JsonParser();
-        JsonElement root = parser.parse(jsonText);
+        JsonElement root = JsonParser.parseString(jsonText);
         JsonObject obj = root.getAsJsonObject();
         System.out.println("Local JSON -> message=" + obj.get("message").getAsString());
 
@@ -33,7 +33,7 @@ public class App {
             try (CloseableHttpResponse resp = http.execute(get);
                  InputStream in = resp.getEntity().getContent()) {
                 String body = IOUtils.toString(in); 
-                JsonObject remote = parser.parse(body).getAsJsonObject(); 
+                JsonObject remote = JsonParser.parseString(body).getAsJsonObject(); 
                 System.out.println("Remote title=" + remote.get("slideshow")
                         .getAsJsonObject().get("title").getAsString());
             }
